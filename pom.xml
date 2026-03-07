@@ -66,6 +66,9 @@
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+                <release>21</release> <!-- Use 'release' for Java 9+ -->
+            </configuration>
 			</plugin>
 		</plugins>
 	</build>
