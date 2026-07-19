@@ -5,52 +5,70 @@
 		<meta charset="ISO-8859-1">
 		<title>Employee Management System</title>
 		   <!-- design thymeleaf template to display a list of employees-->
-		   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" 
-		   integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" 
+		   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+		   integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
 		   crossorigin="anonymous">
-		     
+		   <style>
+			   body { background-color: #f4f6f9; }
+			   .page-header { border-bottom: 1px solid #e3e6ea; padding-bottom: 1rem; }
+			   .card { border: 1px solid #e3e6ea; }
+			   .card-header { background-color: #fff; border-bottom: 1px solid #e3e6ea; }
+			   table thead th { text-transform: uppercase; font-size: .75rem; letter-spacing: .04em; color: #6c757d; border-top: none; }
+			   .avatar-circle { width: 30px; height: 30px; border-radius: 50%; background-color: #e7ecf5; color: #3b5bdb; font-weight: 600; font-size: .78rem; display: inline-flex; align-items: center; justify-content: center; margin-right: .6rem; }
+		   </style>
 	</head>
 	<body>
 
 		<nav class="navbar navbar-dark bg-dark mb-4">
-			<div class="container">
+			<div class="container d-flex justify-content-between">
 				<span class="navbar-brand mb-0 h1">Employee Management System</span>
+				<span class="badge bg-secondary align-self-center">Admin Panel</span>
 			</div>
 		</nav>
 
 		<div class = "container my-2">
-			<div class="d-flex justify-content-between align-items-center mb-3">
-				<h1 class="h3 mb-0">Employees List</h1>
+			<div class="page-header d-flex justify-content-between align-items-center mb-4">
+				<div>
+					<h1 class="h4 mb-0">Employees</h1>
+					<small class="text-muted">Human Resources / Employee Directory</small>
+				</div>
 				<a th:href = "@{/showNewEmployeeForm}" class="btn btn-primary btn-sm"> Add Employee</a>
 			</div>
 			<div class="card shadow-sm">
-				<div class="card-body">
-					<table class ="table table-striped table-responsive-md align-middle mb-0">
+				<div class="card-header d-flex justify-content-between align-items-center">
+					<span class="fw-semibold">All Employees</span>
+					<span class="badge bg-light text-dark border" th:text="${totalItems} + ' total'">0 total</span>
+				</div>
+				<div class="card-body p-0">
+					<table class ="table table-hover table-responsive-md align-middle mb-0">
 						<thead>
 							<tr>
-								<th><a th:href="@{'/page/' + ${currentPage} + '?sortField=firstName&sortDir=' +${reverseSortDir}}">
+								<th><a class="text-decoration-none text-muted" th:href="@{'/page/' + ${currentPage} + '?sortField=firstName&sortDir=' +${reverseSortDir}}">
 									  Employee First Name</a></th>
 
-								<th><a th:href="@{'/page/' + ${currentPage} + '?sortField=lastName&sortDir=' +${reverseSortDir}}">
-									 Employee Last Name</a></th>
+							<th><a class="text-decoration-none text-muted" th:href="@{'/page/' + ${currentPage} + '?sortField=lastName&sortDir=' +${reverseSortDir}}">
+								 Employee Last Name</a></th>
 
-								<th><a th:href="@{'/page/' + ${currentPage} + '?sortField=email&sortDir=' +${reverseSortDir}}">
-									 Employee Email</a></th>
+							<th><a class="text-decoration-none text-muted" th:href="@{'/page/' + ${currentPage} + '?sortField=email&sortDir=' +${reverseSortDir}}">
+								 Employee Email</a></th>
 
-								<th>Actions</th>
-							</tr>
-						</thead>
-						<tbody>
-							<tr th:each = "employee :${listEmployees}"> <!-- iterating over employee list using thymeleaf th:each attribute-->
-								<td th:text="${employee.firstName}"></td>
-								<td th:text="${employee.lastName}"></td>
-								<td th:text="${employee.email}"></td>
-								<td><a th:href = "@{/showFormForUpdate/{id}(id=${employee.id})}" class="btn btn-primary btn-sm me-2">Update</a>
-									<a th:href = "@{/deleteEmployee/{id}(id=${employee.id})}" class="btn btn-danger btn-sm">Delete</a>
-								</td>
-							</tr>
-						</tbody>
-					</table>
+							<th>Actions</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each = "employee :${listEmployees}"> <!-- iterating over employee list using thymeleaf th:each attribute-->
+							<td>
+								<span class="avatar-circle" th:text="${#strings.substring(employee.firstName,0,1)}">A</span>
+								<span th:text="${employee.firstName}"></span>
+							</td>
+							<td th:text="${employee.lastName}"></td>
+							<td th:text="${employee.email}"></td>
+							<td><a th:href = "@{/showFormForUpdate/{id}(id=${employee.id})}" class="btn btn-outline-primary btn-sm me-2">Edit</a>
+								<a th:href = "@{/deleteEmployee/{id}(id=${employee.id})}" class="btn btn-outline-danger btn-sm">Delete</a>
+							</td>
+						</tr>
+					</tbody>
+				</table>
 				</div>
 			</div>
 
@@ -63,19 +81,19 @@
 						<span th:each="i: ${#numbers.sequence(1, totalPages)}">
 							<a th:if="${currentPage != i}" th:href="@{'/page/' + ${i}+ '?sortField=' +${sortField} + '&sortDir=' +${sortDir}}">[[${i}]]</a>
 							<span th:unless="${currentPage != i}">[[${i}]]</span> &nbsp; &nbsp;
-							</span>	
+							</span>
 					</div>
 					<div class = "col-sm-1">
 						<a th:if = "${currentPage < totalPages}" th:href="@{'/page/' +${currentPage + 1}+ '?sortField=' +${sortField} + '&sortDir=' +${sortDir}}">Next</a>
 						<!--<span th:unless = "${currentPage < totalPages}">Next</span>-->
 					</div>
-					
+
 					<div class = "col-sm-1">
 						<a th:if = "${currentPage < totalPages}" th:href="@{'/page/' +${currentPage - 1}+ '?sortField=' +${sortField} + '&sortDir=' +${sortDir}}">Previous</a>
-						
+
 					</div>
-										
-					
+
+
 					<div class = "col-sm-1">
 					<a th:if = "${currentPage < totalPages}" th:href="@{'/page/' +${totalPages}+ '?sortField=' +${sortField} + '&sortDir=' +${sortDir}}">Last</a>
 					<span th:unless = "${currentPage<totalPages}">Last</span>
