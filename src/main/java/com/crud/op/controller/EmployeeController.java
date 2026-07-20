@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.crud.op.model.Employee;
 import com.crud.op.service.EmployeeService;
@@ -62,6 +63,13 @@ public class EmployeeController {
 		return "redirect:/";
 	}
 	
+	@GetMapping("/employeeCount")
+	@ResponseBody
+	public String getEmployeeCount() {
+		// quick endpoint to check total number of employees without opening the full list
+		return "Total Employees: " + employeeService.getAllEmployees().size();
+	}
+
 	@GetMapping("/page/{pageNo}")
 	public String findPaginated(@PathVariable(value = "pageNo") int pageNo,
 	                            @RequestParam(value = "sortField", required = false) Optional<String> sortField,
