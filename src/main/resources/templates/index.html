@@ -15,6 +15,9 @@
 			   .card-header { background-color: #fff; border-bottom: 1px solid #e3e6ea; }
 			   table thead th { text-transform: uppercase; font-size: .75rem; letter-spacing: .04em; color: #6c757d; border-top: none; }
 			   .avatar-circle { width: 30px; height: 30px; border-radius: 50%; background-color: #e7ecf5; color: #3b5bdb; font-weight: 600; font-size: .78rem; display: inline-flex; align-items: center; justify-content: center; margin-right: .6rem; }
+			   .dept-card { border: 1px solid #e3e6ea; border-left: 4px solid #3b5bdb; }
+			   .dept-card .dept-count { font-size: 1.4rem; font-weight: 700; }
+			   .dept-card .dept-name { text-transform: uppercase; font-size: .72rem; letter-spacing: .04em; color: #6c757d; }
 		   </style>
 	</head>
 	<body>
@@ -34,6 +37,43 @@
 				</div>
 				<a th:href = "@{/showNewEmployeeForm}" class="btn btn-primary btn-sm"> Add Employee</a>
 			</div>
+
+			<!-- Departments overview: illustrative layout only, not wired to real per-employee department data yet -->
+			<div class="row row-cols-2 row-cols-md-4 g-3 mb-4">
+				<div class="col">
+					<div class="card dept-card shadow-sm h-100">
+						<div class="card-body">
+							<div class="dept-name">Computer Science</div>
+							<div class="dept-count">18</div>
+						</div>
+					</div>
+				</div>
+				<div class="col">
+					<div class="card dept-card shadow-sm h-100">
+						<div class="card-body">
+							<div class="dept-name">Business Administration</div>
+							<div class="dept-count">12</div>
+						</div>
+					</div>
+				</div>
+				<div class="col">
+					<div class="card dept-card shadow-sm h-100">
+						<div class="card-body">
+							<div class="dept-name">Human Resources</div>
+							<div class="dept-count">6</div>
+						</div>
+					</div>
+				</div>
+				<div class="col">
+					<div class="card dept-card shadow-sm h-100">
+						<div class="card-body">
+							<div class="dept-name">Finance</div>
+							<div class="dept-count">9</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
 			<div class="card shadow-sm">
 				<div class="card-header d-flex justify-content-between align-items-center">
 					<span class="fw-semibold">All Employees</span>
